@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Usernames</title>
+</head>
+<body>
+  <h1>Usernames</h1>
+  <form action="/" method="GET">
+    <label for="search">Search: </label>
+    <input type="search" id="search" name="search" value="<%= search %>">
+    <button type="submit">Search</button>
+  </form>
+  <% if (usernames.length === 0) { %>
+    <p id="none"><%= search ? "No usernames match." : "No usernames yet." %></p>
+  <% } else { %>
+    <ul>
+      <% usernames.forEach((user) => { %>
+        <li><%= user.username %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <a href="/new">Add a username</a>
+  <a href="/delete">Delete all usernames</a>
+</body>
+</html>

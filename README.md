@@ -16,7 +16,26 @@ JavaScript path. Folders 01 to 08 are plain Node. From 09 on they use Express, s
 | `09-express` | Routes, Controllers | Routers, route and query parameters, middleware, controllers, one error handler |
 | `10-views` | Views | EJS templates, includes, `locals`, escaping, static files |
 | `11-forms` | Forms and Data Handling | express-validator, create, update, delete and search forms |
+| `12-postgres` | Using PostgreSQL | node-postgres, a pool, parameterised queries, a seed script, search in SQL |
 | `basic-informational-site` | Project: Basic Informational Site | Four pages served by path, with a 404. First in plain Node, then rewritten with Express |
+
+## The database
+
+`12-postgres` needs a PostgreSQL server on this machine. Its tests make a
+database called `top_users_test`, use it and drop it. To run the app itself,
+copy `12-postgres/.env.sample` to `12-postgres/.env`, create the database and
+seed it:
+
+```sh
+createdb top_users
+node 12-postgres/db/populatedb.js postgresql://localhost:5432/top_users
+node --env-file=12-postgres/.env 12-postgres/app.js
+```
+
+| Variable | Needed | What it is |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes, for `12-postgres` | The database's connection address |
+| `PORT` | No | Port to listen on, 3000 by default |
 
 ## Running it
 
