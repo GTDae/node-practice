@@ -4,7 +4,9 @@
   "description": "Lesson practice for The Odin Project's NodeJS course",
   "private": true,
   "scripts": {
-    "test": "node --test --test-timeout=10000"
+    "test": "node --test --test-timeout=10000",
+    "test:jest": "jest",
+    "test:db": "jest --config 17-test-database/jest.config.js --runInBand"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -17,5 +19,18 @@
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  },
+  "jest": {
+    "testMatch": [
+      "**/*.jest.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/17-test-database/"
+    ]
   }
 }
