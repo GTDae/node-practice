@@ -17,6 +17,7 @@ JavaScript path. Folders 01 to 08 are plain Node. From 09 on they use Express, s
 | `10-views` | Views | EJS templates, includes, `locals`, escaping, static files |
 | `11-forms` | Forms and Data Handling | express-validator, create, update, delete and search forms |
 | `12-postgres` | Using PostgreSQL | node-postgres, a pool, parameterised queries, a seed script, search in SQL |
+| `13-auth` | Authentication Basics | Passport's local strategy, sessions and cookies, bcrypt password hashes, log out by POST |
 | `basic-informational-site` | Project: Basic Informational Site | Four pages served by path, with a 404. First in plain Node, then rewritten with Express |
 
 ## The database

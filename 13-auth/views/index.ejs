@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In</title>
+</head>
+<body>
+  <% if (currentUser) { %>
+    <h1>Welcome back <%= currentUser.username %></h1>
+    <form action="/log-out" method="POST">
+      <button type="submit">Log out</button>
+    </form>
+  <% } else { %>
+    <h1>Please log in</h1>
+    <% if (error) { %><p role="alert"><%= error %></p><% } %>
+    <form action="/log-in" method="POST">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Log In</button>
+    </form>
+    <p><a href="/sign-up">Sign up</a></p>
+  <% } %>
+</body>
+</html>
