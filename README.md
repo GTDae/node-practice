@@ -15,6 +15,7 @@ JavaScript path. Folders 01 to 08 are plain Node. From 09 on they use Express, s
 | `08-env` | Environment Variables | Reading `process.env`, converting values, loading a `.env` file |
 | `09-express` | Routes, Controllers | Routers, route and query parameters, middleware, controllers, one error handler |
 | `10-views` | Views | EJS templates, includes, `locals`, escaping, static files |
+| `11-forms` | Forms and Data Handling | express-validator, create, update, delete and search forms |
 | `basic-informational-site` | Project: Basic Informational Site | Four pages served by path, with a 404. First in plain Node, then rewritten with Express |
 
 ## Running it

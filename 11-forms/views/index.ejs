@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <ul>
+    <% users.forEach((user) => { %>
+      <li>
+        ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, Email: <%= user.email %><% if (user.age) { %>, Age: <%= user.age %><% } %><% if (user.bio) { %>, Bio: <%= user.bio %><% } %>
+        <a href="/<%= user.id %>/update">Update</a>
+        <form action="/<%= user.id %>/delete" method="POST" style="display:inline;">
+          <button type="submit" onclick="return confirm('Are you sure you want to delete this user?');">Delete</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+  <a href="/create">Create a user</a>
+  <a href="/search">Search users</a>
+</body>
+</html>

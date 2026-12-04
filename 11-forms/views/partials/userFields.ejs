@@ -1,0 +1,12 @@
+<%# The fields shared by the create and update forms. Every value goes out
+    through the escaping tag, so whatever was typed is shown as text. %>
+<label for="firstName">First Name: </label>
+<input type="text" name="firstName" id="firstName" value="<%= user.firstName ?? '' %>" required>
+<label for="lastName">Last Name: </label>
+<input type="text" name="lastName" id="lastName" value="<%= user.lastName ?? '' %>" required>
+<label for="email">Email: </label>
+<input type="email" name="email" id="email" value="<%= user.email ?? '' %>" required>
+<label for="age">Age (optional): </label>
+<input type="number" name="age" id="age" min="18" max="120" value="<%= user.age ?? '' %>">
+<label for="bio">Bio (optional): </label>
+<textarea name="bio" id="bio" maxlength="200"><%= user.bio ?? '' %></textarea>
