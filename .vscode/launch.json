@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug the informational site",
+      "program": "${workspaceFolder}/basic-informational-site/index.js",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug the file that is open",
+      "program": "${file}",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}
