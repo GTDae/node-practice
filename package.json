@@ -4,6 +4,9 @@
   "description": "Lesson practice for The Odin Project's NodeJS course",
   "private": true,
   "scripts": {
-    "test": "node --test"
+    "test": "node --test --test-timeout=10000"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

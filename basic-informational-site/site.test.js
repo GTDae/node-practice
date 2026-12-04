@@ -6,8 +6,9 @@ let server;
 let base;
 
 before(async () => {
-  server = createSite();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  // createSite() gives an Express app. Its listen() returns the real server.
+  server = createSite().listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
   base = `http://127.0.0.1:${server.address().port}`;
 });
 after(() => server.close());
@@ -22,7 +23,7 @@ for (const [path, status, heading] of routes) {
   test(`${path} sends the right page`, async () => {
     const response = await fetch(base + path);
     assert.equal(response.status, status);
-    assert.equal(response.headers.get("content-type"), "text/html; charset=utf-8");
+    assert.equal(response.headers.get("content-type").toLowerCase(), "text/html; charset=utf-8");
     assert.ok((await response.text()).includes(heading));
   });
 }

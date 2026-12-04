@@ -1,47 +1,34 @@
-// Project: Basic Informational Site.
-// A Node server, with no framework, that sends one of four HTML files
-// depending on the path of the request.
+// Project: Basic Informational Site, rewritten with Express as the
+// Introduction to Express lesson asks. The plain Node version is in this
+// file's git history (commit H).
 // Run with: node basic-informational-site/index.js  then open localhost:8080
-const http = require("node:http");
-const fs = require("node:fs/promises");
+const express = require("express");
 const path = require("node:path");
 
-// Which file answers which path. Anything not listed here gets the 404 page.
-// Looking the path up in a fixed table also means a request can never name a
-// file of its own choosing.
-const pages = new Map([
-  ["/", "index.html"],
-  ["/about", "about.html"],
-  ["/contact-me", "contact-me.html"],
-]);
-
-async function sendPage(res, status, file) {
-  const html = await fs.readFile(path.join(__dirname, file), "utf8");
-  res.writeHead(status, { "Content-Type": "text/html; charset=utf-8" });
-  res.end(html);
-}
+const page = (file) => path.join(__dirname, file);
 
 function createSite() {
-  return http.createServer(async (req, res) => {
-    try {
-      // req.url is only the path and query, so URL needs a base to parse it.
-      const { pathname } = new URL(req.url, "http://localhost");
-      const file = pages.get(pathname);
+  const app = express();
 
-      if (file) await sendPage(res, 200, file);
-      else await sendPage(res, 404, "404.html");
-    } catch (error) {
-      // A file that cannot be read should not take the server down.
-      console.error(error);
-      res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Something went wrong on the server.");
-    }
-  });
+  // A route: an HTTP verb, a path, and what to do when both match.
+  app.get("/", (req, res) => res.sendFile(page("index.html")));
+  app.get("/about", (req, res) => res.sendFile(page("about.html")));
+  app.get("/contact-me", (req, res) => res.sendFile(page("contact-me.html")));
+
+  // Routes are tried in order, so this catch-all only sees what the three
+  // above did not match.
+  app.use((req, res) => res.status(404).sendFile(page("404.html")));
+
+  return app;
 }
 
 if (require.main === module) {
-  const port = process.env.PORT || 8080;
-  createSite().listen(port, () => console.log(`Listening on http://localhost:${port}`));
+  const PORT = process.env.PORT || 8080;
+  createSite().listen(PORT, (error) => {
+    // Without this, a startup error such as a port in use fails silently.
+    if (error) throw error;
+    console.log(`Listening on http://localhost:${PORT}`);
+  });
 }
 
 module.exports = { createSite };
