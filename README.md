@@ -20,6 +20,8 @@ JavaScript path. Folders 01 to 08 are plain Node. From 09 on they use Express, s
 | `13-auth` | Authentication Basics | Passport's local strategy, sessions and cookies, bcrypt password hashes, log out by POST |
 | `14-rest-api` | API Basics | An Express app that speaks JSON, REST addresses and verbs, status codes, CORS for the whole app and for one route |
 | `15-jwt` | API Security | JSON Web Tokens: signing at login, a middleware that verifies the Authorization header, expiry |
+| `16-supertest` | Testing Routes and Controllers | Jest and SuperTest on a router: the done callback, async tests, every form of `.expect()`, SuperAgent's request methods |
+| `17-test-database` | Testing Database Operations | A test database chosen by `NODE_ENV`, reset before every test, unit tests for our own logic and integration tests run in band |
 | `basic-informational-site` | Project: Basic Informational Site | Four pages served by path, with a 404. First in plain Node, then rewritten with Express |
 
 ## The database
@@ -46,3 +48,17 @@ node --env-file=12-postgres/.env 12-postgres/app.js
 npm test                                   # every test, with Node's own test runner
 node basic-informational-site/index.js     # then open http://localhost:8080
 ```
+
+## The Jest tests
+
+Folders 16 and 17 use Jest with SuperTest, as their lessons do. They are
+separate from `npm test`.
+
+```sh
+npm run test:jest   # 16-supertest, 15 tests, no database
+npm run test:db     # 17-test-database, 13 tests, needs PostgreSQL
+```
+
+`test:db` creates a database called `test_node_practice` if it is missing,
+and refuses to run against any database whose name does not start with
+`test_`.
