@@ -1,0 +1,9 @@
+{
+  "name": "node-practice",
+  "version": "1.0.0",
+  "description": "Lesson practice for The Odin Project's NodeJS course",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
