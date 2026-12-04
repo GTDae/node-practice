@@ -1,7 +1,7 @@
 # node-practice
 
 Lesson practice for the NodeJS course of The Odin Project's Full Stack
-JavaScript path. Plain Node, no packages to install.
+JavaScript path. Folders 01 to 08 are plain Node. From 09 on they use Express, so run `npm install` first.
 
 | Folder | Lesson | What it shows |
 | --- | --- | --- |
@@ -13,7 +13,8 @@ JavaScript path. Plain Node, no packages to install.
 | `06-requests` | Getting Started | The HTTP module from both sides |
 | `07-debugging` | Debugging Node | Notes, with launch configurations in `.vscode` |
 | `08-env` | Environment Variables | Reading `process.env`, converting values, loading a `.env` file |
-| `basic-informational-site` | Project: Basic Informational Site | Four pages served by path, with a 404 |
+| `09-express` | Routes, Controllers | Routers, route and query parameters, middleware, controllers, one error handler |
+| `basic-informational-site` | Project: Basic Informational Site | Four pages served by path, with a 404. First in plain Node, then rewritten with Express |
 
 ## Running it
 
