@@ -1,0 +1,8 @@
+<%# A reusable template. It expects a links array from whoever includes it. %>
+<nav aria-label="Pages">
+  <ul>
+    <% for (let i = 0; i < links.length; i++) { %>
+      <li><a href="<%= links[i].href %>"><%= links[i].text %></a></li>
+    <% } %>
+  </ul>
+</nav>

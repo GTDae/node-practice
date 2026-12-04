@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Homepage</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <%# include pulls in another template. The raw tag (percent, hyphen) is
+        needed because the navbar is already HTML and must not be escaped again. %>
+    <%- include('navbar', { links: links }) %>
+
+    <main>
+      <%# percent, equals: print a value, with HTML special characters escaped. %>
+      <h1><%= message %></h1>
+
+      <%# plain percent: run JavaScript, print nothing. %>
+      <ul id="users">
+        <% users.forEach((user) => { %>
+          <%- include('users/user', { user: user }); %>
+        <% }); %>
+      </ul>
+
+      <%# locals.foo is undefined when foo was never passed, and prints
+          nothing. A bare foo here would be a ReferenceError. %>
+      <p id="optional"><%= locals.foo %></p>
+
+      <% if (locals.signedInAs) { %>
+        <p id="greeting">Signed in as <%= signedInAs %></p>
+      <% } else { %>
+        <p id="greeting">Not signed in</p>
+      <% } %>
+    </main>
+  </body>
+</html>

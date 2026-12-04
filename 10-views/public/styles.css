@@ -1,0 +1,6 @@
+/* Served as it is by express.static. No route was written for this file. */
+body {
+  font-family: system-ui, sans-serif;
+  background: #101418;
+  color: #e8edf2;
+}
